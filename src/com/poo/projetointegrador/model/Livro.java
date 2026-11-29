@@ -13,4 +13,14 @@ public class Livro extends ItemAcervo {
 	public int prazoDias() {
 		return 30;
 	}
+
+	// getters
+		
+	public String getAutor() {
+		return autor;
+	}
+
+	public String getIsbn() {
+		return isbn;
+	}
 }

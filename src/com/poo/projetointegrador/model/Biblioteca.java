@@ -3,6 +3,7 @@ package com.poo.projetointegrador.model;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.poo.projetointegrador.exception.ItemIndisponivelException;
 import com.poo.projetointegrador.exception.LimiteDeEmprestimosException;
 
 public class Biblioteca {
@@ -53,14 +54,13 @@ public class Biblioteca {
 		itens.add(item);
 	}
 	
-	public void criarEmprestimo(Emprestimo emprestimo) throws LimiteDeEmprestimosException {
-		Usuario usuario = emprestimo.getUsuario();
-		List<Emprestimo> emprestimosUsuario = emprestimosDoUsuario(emprestimo.getUsuario().getId());
+	public void criarEmprestimo(Usuario usuario, ItemAcervo item) throws ItemIndisponivelException, LimiteDeEmprestimosException {
+		int emprestimosDoUsuario = emprestimosDoUsuario(usuario.getId()).size();
 		
-		if (emprestimosUsuario.size() >= usuario.getPerfil().getLimite()) {
-			throw new LimiteDeEmprestimosException();
-		}
+		if (!item.getDisponivel()) throw new ItemIndisponivelException();
+		if (emprestimosDoUsuario + 1 >= usuario.getPerfil().getLimite()) throw new LimiteDeEmprestimosException();
 		
+		Emprestimo emprestimo = new Emprestimo(usuario, item);
 		emprestimos.add(emprestimo);
 	}
 	

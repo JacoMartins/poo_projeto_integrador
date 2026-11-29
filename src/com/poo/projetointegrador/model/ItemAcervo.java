@@ -17,10 +17,30 @@ public abstract class ItemAcervo {
 		this.disponivel = true;
 	}
 	
+	// getters
+	
+	public int getId() {
+		return this.id;
+	}
+	
+	public String getTitulo() {
+		return this.titulo;
+	}
+	
+	public boolean getDisponivel() {
+		return this.disponivel;
+	}
+	
+	// setters
+	
+	public void setTitulo(String titulo) {
+		this.titulo = titulo;
+	}
+	
 	// metodo abstrato
 	public abstract int prazoDias();
 	
-	// logica do emprestimo
+	// metodos concretos // logica do emprestimo
 	public void emprestar() throws ItemIndisponivelException {
 		if (!disponivel) {
 			throw new ItemIndisponivelException();
