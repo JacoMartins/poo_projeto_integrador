@@ -60,6 +60,7 @@ public class Biblioteca {
 		if (!item.getDisponivel()) throw new ItemIndisponivelException();
 		if (emprestimosDoUsuario + 1 >= usuario.getPerfil().getLimite()) throw new LimiteDeEmprestimosException();
 		
+		item.emprestar();
 		Emprestimo emprestimo = new Emprestimo(usuario, item);
 		emprestimos.add(emprestimo);
 	}
