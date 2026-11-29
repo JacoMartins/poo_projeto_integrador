@@ -1,6 +1,9 @@
 package com.poo.projetointegrador.model;
 
+import java.util.ArrayList;
 import java.util.List;
+
+import com.poo.projetointegrador.exception.LimiteDeEmprestimosException;
 
 public class Biblioteca {
 	// estrutura dos dados
@@ -8,8 +11,9 @@ public class Biblioteca {
 	
 	private final int id;
 	private String nome;
-	private List<ItemAcervo> itens;
-	private List<Emprestimo> emprestimos;
+	private List<ItemAcervo> itens = new ArrayList<ItemAcervo>();
+	private List<Emprestimo> emprestimos = new ArrayList<Emprestimo>();
+	private List<Usuario> usuarios = new ArrayList<Usuario>();
 	
 	// construtor
 	public Biblioteca(String nome) {
@@ -17,24 +21,62 @@ public class Biblioteca {
 		this.nome = nome;
 	}
 	
-	// getters e setters
+	// getters
 	public int getId() {
-		return id;
+		return this.id;
 	}
 
 	public String getNome() {
 		return this.nome;
 	}
 
-	public void setNome(String nome) {
-		this.nome = nome;
-	}
-
 	public List<ItemAcervo> getItens() {
-		return itens;
+		return this.itens;
 	}
 
 	public List<Emprestimo> getEmprestimos() {
-		return emprestimos;
+		return this.emprestimos;
+	}
+	
+	public List<Usuario> getUsuarios() {
+		return this.usuarios;
+	}
+	
+	// setters
+	public void setNome(String nome) {
+		this.nome = nome;
+	}
+	
+	// metodos
+	
+	public void criarItem(ItemAcervo item) {
+		itens.add(item);
+	}
+	
+	public void criarEmprestimo(Emprestimo emprestimo) throws LimiteDeEmprestimosException {
+		Usuario usuario = emprestimo.getUsuario();
+		List<Emprestimo> emprestimosUsuario = emprestimosDoUsuario(emprestimo.getUsuario().getId());
+		
+		if (emprestimosUsuario.size() >= usuario.getPerfil().getLimite()) {
+			throw new LimiteDeEmprestimosException();
+		}
+		
+		emprestimos.add(emprestimo);
+	}
+	
+	public List<Emprestimo> emprestimosDoUsuario(int idUsuario) {
+		List<Emprestimo> resultado = new ArrayList<>();
+		
+		for (Emprestimo emprestimo : emprestimos) {
+		    if (emprestimo.getUsuario().getId() == idUsuario && emprestimo.getAtivo()) {
+		        resultado.add(emprestimo);
+		    }
+		}
+		
+		return resultado;
+	}
+	
+	public void criarUsuario(Usuario usuario) {
+		usuarios.add(usuario);
 	}
 }

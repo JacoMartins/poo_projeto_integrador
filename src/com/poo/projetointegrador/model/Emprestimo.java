@@ -12,18 +12,23 @@ public class Emprestimo {
 	private LocalDate dataEmprestimo;
 	private LocalDate prazoDevolucao;
 	private LocalDate dataDevolucao;
+	private boolean ativo;
 	
 	//construtor
-	public Emprestimo(Usuario usuario, ItemAcervo item, LocalDate dataEmprestimo, LocalDate prazoDevolucao, LocalDate dataDevolucao) {
+	public Emprestimo(Usuario usuario, ItemAcervo item) {
 		this.id = proximoId++;
 		this.usuario = usuario;
 		this.item = item;
-		this.dataEmprestimo = dataEmprestimo;
-		this.prazoDevolucao = prazoDevolucao;
-		this.dataDevolucao = dataDevolucao;
+		this.dataEmprestimo = LocalDate.now();
+	    this.prazoDevolucao = dataEmprestimo.plusDays(item.prazoDias());
+		this.ativo = true;
 	}
 
 	//getters e setters
+	
+	public int getId() {
+		return id;
+	}
 	
 	public Usuario getUsuario() {
 		return usuario;
@@ -37,28 +42,29 @@ public class Emprestimo {
 	public LocalDate getDataEmprestimo() {
 		return dataEmprestimo;
 	}
+	
+	public boolean getAtivo() {
+		return this.ativo;
+	}
+	
+	public LocalDate getPrazoDevolucao() {
+		return prazoDevolucao;
+	}
+	
+	public LocalDate getDataDevolucao() {
+		return dataDevolucao;
+	}
 
 	public void setDataEmprestimo(LocalDate dataEmprestimo) {
 		this.dataEmprestimo = dataEmprestimo;
-	}
-
-	public LocalDate getPrazoDevolucao() {
-		return prazoDevolucao;
 	}
 
 	public void setPrazoDevolucao(LocalDate prazoDevolucao) {
 		this.prazoDevolucao = prazoDevolucao;
 	}
 
-	public LocalDate getDataDevolucao() {
-		return dataDevolucao;
-	}
-
 	public void setDataDevolucao(LocalDate dataDevolucao) {
 		this.dataDevolucao = dataDevolucao;
+		this.ativo = false;
 	}
-
-	public int getId() {
-		return id;
-	}	
 }
