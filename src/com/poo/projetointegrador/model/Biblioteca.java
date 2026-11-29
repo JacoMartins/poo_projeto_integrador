@@ -45,7 +45,10 @@ public class Biblioteca {
 	
 	// setters
 	public void setNome(String nome) {
-		this.nome = nome;
+	    if (nome == null || nome.isBlank()) {
+	        throw new IllegalArgumentException("Nome não pode ser vazio.");
+	    }
+	    this.nome = nome;
 	}
 	
 	// metodos

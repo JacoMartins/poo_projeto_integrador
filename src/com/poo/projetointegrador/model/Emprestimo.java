@@ -9,7 +9,7 @@ public class Emprestimo {
 	private final int id;
 	private final Usuario usuario;
 	private final ItemAcervo item;
-	private LocalDate dataEmprestimo;
+	private final LocalDate dataEmprestimo;
 	private LocalDate prazoDevolucao;
 	private LocalDate dataDevolucao;
 	private boolean ativo;
@@ -53,18 +53,5 @@ public class Emprestimo {
 	
 	public LocalDate getDataDevolucao() {
 		return dataDevolucao;
-	}
-
-	public void setDataEmprestimo(LocalDate dataEmprestimo) {
-		this.dataEmprestimo = dataEmprestimo;
-	}
-
-	public void setPrazoDevolucao(LocalDate prazoDevolucao) {
-		this.prazoDevolucao = prazoDevolucao;
-	}
-
-	public void setDataDevolucao(LocalDate dataDevolucao) {
-		this.dataDevolucao = dataDevolucao;
-		this.ativo = false;
 	}
 }

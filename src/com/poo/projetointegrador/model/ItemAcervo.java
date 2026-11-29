@@ -34,7 +34,10 @@ public abstract class ItemAcervo {
 	// setters
 	
 	public void setTitulo(String titulo) {
-		this.titulo = titulo;
+	    if (titulo == null || titulo.isBlank()) {
+	        throw new IllegalArgumentException("Título não pode ser vazio");
+	    }
+	    this.titulo = titulo;
 	}
 	
 	// metodo abstrato

@@ -10,6 +10,7 @@ public class Livro extends ItemAcervo {
 		this.isbn = isbn;
 	}
 	
+	@Override
 	public int prazoDias() {
 		return 30;
 	}
@@ -22,5 +23,19 @@ public class Livro extends ItemAcervo {
 
 	public String getIsbn() {
 		return isbn;
+	}
+
+	public void setAutor(String autor) {
+	    if (autor == null || autor.isBlank()) {
+	        throw new IllegalArgumentException("Autor não pode ser vazio");
+	    }
+	    this.autor = autor;
+	}
+	
+	public void setIsbn(String isbn) {
+	    if (isbn == null || isbn.isBlank()) {
+	        throw new IllegalArgumentException("Isbn não pode ser vazio");
+	    }
+	    this.isbn = isbn;
 	}
 }
