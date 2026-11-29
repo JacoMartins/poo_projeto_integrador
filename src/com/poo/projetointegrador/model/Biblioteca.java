@@ -2,7 +2,6 @@ package com.poo.projetointegrador.model;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 import com.poo.projetointegrador.exception.AppException;
 import com.poo.projetointegrador.exception.ItemIndisponivelException;
@@ -72,20 +71,34 @@ public class Biblioteca {
 	// buscas
 	
 	public Emprestimo buscarEmprestimoAtivo(int idEmprestimo) throws NaoEncontradoException { 
-		for (Emprestimo e : this.emprestimos) {
-			if (e.getId() == idEmprestimo && e.getAtivo()) return e;
+		for (Emprestimo emprestimo : this.emprestimos) {
+			if (emprestimo.getId() == idEmprestimo && emprestimo.getAtivo()) return emprestimo;
 		}
 		throw new NaoEncontradoException("Empréstimo ativo " + idEmprestimo + " não encontrado.");
+	}
+	
+	public ItemAcervo buscarItem(int idItemAcervo) throws NaoEncontradoException { 
+		for (ItemAcervo item : this.itens) {
+			if (item.getId() == idItemAcervo) return item;
+		}
+		throw new NaoEncontradoException("Item do acervo " + idItemAcervo + " não encontrado.");
+	}
+	
+	public Usuario buscarUsuario(int idUsuario) throws NaoEncontradoException { 
+		for (Usuario usuario : this.usuarios) {
+			if (usuario.getId() == idUsuario) return usuario;
+		}
+		throw new NaoEncontradoException("Usuário ID " + idUsuario + " não encontrado.");
 	}
 	
 	// listagens
 	
 	public List<ItemAcervo> listarItens() {
-		return this.itens;
+		return List.copyOf(this.itens);
 	}
 
 	public List<Emprestimo> listarEmprestimos() {
-		return this.emprestimos;
+		return List.copyOf(this.emprestimos);
 	}
 	
 	public List<Emprestimo> listarEmprestimosAtivosDoUsuario(int idUsuario) {
@@ -101,6 +114,6 @@ public class Biblioteca {
 	}
 	
 	public List<Usuario> listarUsuarios() {
-		return this.usuarios;
+		return List.copyOf(this.usuarios);
 	}
 }
