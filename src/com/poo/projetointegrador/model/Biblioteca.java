@@ -2,9 +2,12 @@ package com.poo.projetointegrador.model;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
+import com.poo.projetointegrador.exception.AppException;
 import com.poo.projetointegrador.exception.ItemIndisponivelException;
 import com.poo.projetointegrador.exception.LimiteDeEmprestimosException;
+import com.poo.projetointegrador.exception.NaoEncontradoException;
 
 public class Biblioteca {
 	// estrutura dos dados
@@ -31,18 +34,6 @@ public class Biblioteca {
 		return this.nome;
 	}
 
-	public List<ItemAcervo> getItens() {
-		return this.itens;
-	}
-
-	public List<Emprestimo> getEmprestimos() {
-		return this.emprestimos;
-	}
-	
-	public List<Usuario> getUsuarios() {
-		return this.usuarios;
-	}
-	
 	// setters
 	public void setNome(String nome) {
 	    if (nome == null || nome.isBlank()) {
@@ -51,26 +42,56 @@ public class Biblioteca {
 	    this.nome = nome;
 	}
 	
-	// metodos
+	// criar
 	
 	public void criarItem(ItemAcervo item) {
-		itens.add(item);
+		this.itens.add(item);
 	}
 	
 	public void criarEmprestimo(Usuario usuario, ItemAcervo item) throws ItemIndisponivelException, LimiteDeEmprestimosException {
-		int emprestimosAtivos = emprestimosDoUsuario(usuario.getId()).size();
+		int emprestimosAtivos = listarEmprestimosAtivosDoUsuario(usuario.getId()).size();
 		
 		if (emprestimosAtivos >= usuario.getPerfil().getLimite()) throw new LimiteDeEmprestimosException();
 		item.emprestar();
 		
 		Emprestimo emprestimo = new Emprestimo(usuario, item);
-		emprestimos.add(emprestimo);
+		this.emprestimos.add(emprestimo);
 	}
 	
-	public List<Emprestimo> emprestimosDoUsuario(int idUsuario) {
+	public void criarUsuario(Usuario usuario) {
+		this.usuarios.add(usuario);
+	}
+	
+	// operaçoes
+	
+	public void devolverEmprestimo(int idEmprestimo) throws AppException {
+		Emprestimo emprestimo = buscarEmprestimoAtivo(idEmprestimo);
+		emprestimo.registrarDevolucao();
+	}
+	
+	// buscas
+	
+	public Emprestimo buscarEmprestimoAtivo(int idEmprestimo) throws NaoEncontradoException { 
+		for (Emprestimo e : this.emprestimos) {
+			if (e.getId() == idEmprestimo && e.getAtivo()) return e;
+		}
+		throw new NaoEncontradoException("Empréstimo ativo " + idEmprestimo + " não encontrado.");
+	}
+	
+	// listagens
+	
+	public List<ItemAcervo> listarItens() {
+		return this.itens;
+	}
+
+	public List<Emprestimo> listarEmprestimos() {
+		return this.emprestimos;
+	}
+	
+	public List<Emprestimo> listarEmprestimosAtivosDoUsuario(int idUsuario) {
 		List<Emprestimo> resultado = new ArrayList<>();
 		
-		for (Emprestimo emprestimo : emprestimos) {
+		for (Emprestimo emprestimo : this.emprestimos) {
 		    if (emprestimo.getUsuario().getId() == idUsuario && emprestimo.getAtivo()) {
 		        resultado.add(emprestimo);
 		    }
@@ -79,7 +100,7 @@ public class Biblioteca {
 		return resultado;
 	}
 	
-	public void criarUsuario(Usuario usuario) {
-		usuarios.add(usuario);
+	public List<Usuario> listarUsuarios() {
+		return this.usuarios;
 	}
 }
