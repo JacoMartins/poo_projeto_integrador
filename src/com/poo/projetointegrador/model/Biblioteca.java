@@ -57,10 +57,9 @@ public class Biblioteca {
 	public void criarEmprestimo(Usuario usuario, ItemAcervo item) throws ItemIndisponivelException, LimiteDeEmprestimosException {
 		int emprestimosDoUsuario = emprestimosDoUsuario(usuario.getId()).size();
 		
-		if (!item.getDisponivel()) throw new ItemIndisponivelException();
 		if (emprestimosDoUsuario + 1 >= usuario.getPerfil().getLimite()) throw new LimiteDeEmprestimosException();
-		
 		item.emprestar();
+		
 		Emprestimo emprestimo = new Emprestimo(usuario, item);
 		emprestimos.add(emprestimo);
 	}
