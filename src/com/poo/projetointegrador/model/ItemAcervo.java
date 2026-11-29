@@ -27,7 +27,7 @@ public abstract class ItemAcervo {
 		return this.titulo;
 	}
 	
-	public boolean getDisponivel() {
+	public boolean disponivel() {
 		return this.disponivel;
 	}
 	
@@ -45,16 +45,23 @@ public abstract class ItemAcervo {
 	
 	// metodos concretos // logica do emprestimo
 	public void emprestar() throws ItemIndisponivelException {
-		if (!disponivel) {
-			throw new ItemIndisponivelException();
+		if (!this.disponivel) {
+			throw new ItemIndisponivelException(this.titulo);
 		}
-		disponivel = false;
+		this.disponivel = false;
 	}
 	
 	public void devolver() throws ItemJaDisponivelException {
-		if (disponivel) {
-			throw new ItemJaDisponivelException();
+		if (this.disponivel) {
+			throw new ItemJaDisponivelException(this.titulo);
 		}
-		disponivel = true;
+		this.disponivel = true;
+	}
+	
+	// tostring
+	
+	@Override
+	public String toString() {
+	    return String.format("#%d %s (%s)", id, titulo, this.disponivel ? "disponível" : "emprestado");
 	}
 }

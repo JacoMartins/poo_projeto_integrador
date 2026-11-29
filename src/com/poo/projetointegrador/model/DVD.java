@@ -27,4 +27,11 @@ public class DVD extends ItemAcervo {
 		if (duracaoMinutos <= 0) throw new IllegalArgumentException("A duração em minutos do DVD tem que ser maior ou igual a 1.");
 		this.duracaoMinutos = duracaoMinutos;
 	}
+	
+	// tostring
+	
+	@Override
+	public String toString() {
+	    return "DVD " + super.toString() + " - " + duracaoMinutos + " min";
+	}
 }

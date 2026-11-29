@@ -50,7 +50,7 @@ public class Biblioteca {
 	public void criarEmprestimo(Usuario usuario, ItemAcervo item) throws ItemIndisponivelException, LimiteDeEmprestimosException {
 		int emprestimosAtivos = listarEmprestimosAtivosDoUsuario(usuario.getId()).size();
 		
-		if (emprestimosAtivos >= usuario.getPerfil().getLimite()) throw new LimiteDeEmprestimosException();
+		if (emprestimosAtivos >= usuario.getPerfil().getLimite()) throw new LimiteDeEmprestimosException(usuario.getNome(), usuario.getPerfil().name());
 		item.emprestar();
 		
 		Emprestimo emprestimo = new Emprestimo(usuario, item);
@@ -72,7 +72,7 @@ public class Biblioteca {
 	
 	public Emprestimo buscarEmprestimoAtivo(int idEmprestimo) throws NaoEncontradoException { 
 		for (Emprestimo emprestimo : this.emprestimos) {
-			if (emprestimo.getId() == idEmprestimo && emprestimo.getAtivo()) return emprestimo;
+			if (emprestimo.getId() == idEmprestimo && emprestimo.ativo()) return emprestimo;
 		}
 		throw new NaoEncontradoException("Empréstimo ativo " + idEmprestimo + " não encontrado.");
 	}
@@ -101,7 +101,7 @@ public class Biblioteca {
 		List<ItemAcervo> resultado = new ArrayList<ItemAcervo>();
 		
 		for (ItemAcervo item : this.itens) {
-			if (item.getDisponivel()) resultado.add(item);
+			if (item.disponivel()) resultado.add(item);
 		}
 		
 		return resultado;
@@ -111,7 +111,7 @@ public class Biblioteca {
 		List<ItemAcervo> resultado = new ArrayList<ItemAcervo>();
 		
 		for (ItemAcervo item : this.itens) {
-			if (!item.getDisponivel()) resultado.add(item);
+			if (!item.disponivel()) resultado.add(item);
 		}
 		
 		return resultado;
@@ -121,11 +121,23 @@ public class Biblioteca {
 		return List.copyOf(this.emprestimos);
 	}
 	
+	public List<Emprestimo> listarEmprestimosAtivos() {
+		List<Emprestimo> resultado = new ArrayList<Emprestimo>();
+
+		for (Emprestimo emprestimo : this.emprestimos) {
+		    if (emprestimo.ativo()) {
+		        resultado.add(emprestimo);
+		    }
+		}
+		
+		return resultado;
+	}
+	
 	public List<Emprestimo> listarEmprestimosAtivosDoUsuario(int idUsuario) {
 		List<Emprestimo> resultado = new ArrayList<Emprestimo>();
 		
 		for (Emprestimo emprestimo : this.emprestimos) {
-		    if (emprestimo.getUsuario().getId() == idUsuario && emprestimo.getAtivo()) {
+		    if (emprestimo.getUsuario().getId() == idUsuario && emprestimo.ativo()) {
 		        resultado.add(emprestimo);
 		    }
 		}

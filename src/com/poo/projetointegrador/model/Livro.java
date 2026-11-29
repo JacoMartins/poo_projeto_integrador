@@ -38,4 +38,11 @@ public class Livro extends ItemAcervo {
 	    }
 	    this.isbn = isbn;
 	}
+	
+	// tostring
+	
+	@Override
+	public String toString() {
+	    return "Livro " + super.toString() + " - " + autor + ", ISBN " + isbn;
+	}
 }

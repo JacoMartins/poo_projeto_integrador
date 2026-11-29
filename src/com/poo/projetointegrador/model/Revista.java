@@ -15,7 +15,7 @@ public class Revista extends ItemAcervo {
 	
 	// getters
 	
-	int getEdicao() {
+	public int getEdicao() {
 		return this.edicao;
 	}
 	
@@ -26,5 +26,12 @@ public class Revista extends ItemAcervo {
 	        throw new IllegalArgumentException("Edição não pode ser menor ou igual a 0.");
 	    }
 	    this.edicao = edicao;
+	}
+	
+	// tostring
+	
+	@Override
+	public String toString() {
+	    return "Revista " + super.toString() + " - edição " + edicao;
 	}
 }

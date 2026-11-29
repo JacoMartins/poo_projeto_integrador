@@ -45,7 +45,7 @@ public class Emprestimo {
 		return dataEmprestimo;
 	}
 	
-	public boolean getAtivo() {
+	public boolean ativo() {
 		return this.ativo;
 	}
 	
@@ -60,10 +60,17 @@ public class Emprestimo {
 	// setters
 	
 	public void registrarDevolucao() throws ItemJaDisponivelException {
-		if (!ativo) throw new IllegalStateException("Item já devolvido!");
+		if (!ativo) throw new IllegalStateException("Empréstimo já devolvido!");
 		
+		item.devolver();
 		this.dataDevolucao = LocalDate.now();
 		this.ativo = false;
-		item.devolver();
+	}
+	
+	// tostring
+	
+	@Override
+	public String toString() {
+	    return String.format("#%d %s → %s, devolver até %s", id, usuario.getNome(), item.getTitulo(), prazoDevolucao);
 	}
 }

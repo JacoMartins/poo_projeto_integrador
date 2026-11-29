@@ -47,7 +47,7 @@ public class Usuario {
 
 	//setters
 	public void setNome(String nome) {
-	    if (nome == null || nome.isBlank() || nome.length() >= 2) {
+	    if (nome == null || nome.isBlank() || nome.length() <= 2) {
 	        throw new IllegalArgumentException("Nome não pode ser vazio e deve ter mais de 2 caracteres.");
 	    }
 	    this.nome = nome;
@@ -56,5 +56,12 @@ public class Usuario {
 	public void setPerfil(TipoUsuario perfil) {
 		if (perfil == null) throw new IllegalArgumentException("Não é permitido criar um usuário sem perfil.");
 		this.perfil = perfil;
+	}
+	
+	// tostring
+	
+	@Override
+	public String toString() {
+	    return String.format("#%d %s (%s) - matrícula %s", id, nome, perfil, matricula);
 	}
 }
