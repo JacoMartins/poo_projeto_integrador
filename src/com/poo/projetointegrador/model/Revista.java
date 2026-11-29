@@ -5,7 +5,7 @@ public class Revista extends ItemAcervo {
 	
 	public Revista(String titulo, int edicao) {
 		super(titulo);
-		this.edicao = edicao;
+		setEdicao(edicao);
 	}
 	
 	@Override
@@ -22,8 +22,8 @@ public class Revista extends ItemAcervo {
 	// setters
 	
 	public void setEdicao(int edicao) {
-	    if (edicao == 0) {
-	        throw new IllegalArgumentException("Edição não pode ser 0.");
+	    if (edicao <= 0) {
+	        throw new IllegalArgumentException("Edição não pode ser menor ou igual a 0.");
 	    }
 	    this.edicao = edicao;
 	}

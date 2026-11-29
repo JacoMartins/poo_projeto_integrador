@@ -6,8 +6,8 @@ public class Livro extends ItemAcervo {
 	
 	public Livro(String titulo, String autor, String isbn) {
 		super(titulo);
-		this.autor = autor;
-		this.isbn = isbn;
+		setAutor(autor);
+		setIsbn(isbn);
 	}
 	
 	@Override

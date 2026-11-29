@@ -15,8 +15,8 @@ public class Usuario {
 	public Usuario(String nome, TipoUsuario perfil) {
 		this.id = proximoId++;
 		this.matricula = gerarMatricula();
-		this.nome = nome;
-		this.perfil = perfil;
+		setNome(nome);
+		setPerfil(perfil);
 	}
 	
 	//metodo
@@ -28,28 +28,33 @@ public class Usuario {
 	    return String.format("%d%d%04d", ano, semestre, this.id);
 	}
 
-	//geters e seters
+	// geters
 	public String getNome() {
 		return this.nome;
 	}
-
-	public void setNome(String nome) {
-		this.nome = nome;
-	}
-
+	
 	public TipoUsuario getPerfil() {
 		return this.perfil;
 	}
-
-	public void setPerfil(TipoUsuario perfil) {
-		this.perfil = perfil;
-	}
-
+	
 	public int getId() {
 		return this.id;
 	}
-
+	
 	public String getMatricula() {
 		return this.matricula;
+	}
+
+	//setters
+	public void setNome(String nome) {
+	    if (nome == null || nome.isBlank() || nome.length() >= 2) {
+	        throw new IllegalArgumentException("Nome não pode ser vazio e deve ter mais de 2 caracteres.");
+	    }
+	    this.nome = nome;
+	}
+
+	public void setPerfil(TipoUsuario perfil) {
+		if (perfil == null) throw new IllegalArgumentException("Não é permitido criar um usuário sem perfil.");
+		this.perfil = perfil;
 	}
 }

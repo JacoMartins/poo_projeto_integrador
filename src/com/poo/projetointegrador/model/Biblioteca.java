@@ -21,7 +21,7 @@ public class Biblioteca {
 	// construtor
 	public Biblioteca(String nome) {
 		this.id = proximoId++;
-		this.nome = nome;
+		setNome(nome);
 	}
 	
 	// getters
@@ -96,13 +96,33 @@ public class Biblioteca {
 	public List<ItemAcervo> listarItens() {
 		return List.copyOf(this.itens);
 	}
+	
+	public List<ItemAcervo> listarItensDisponiveis() {
+		List<ItemAcervo> resultado = new ArrayList<ItemAcervo>();
+		
+		for (ItemAcervo item : this.itens) {
+			if (item.getDisponivel()) resultado.add(item);
+		}
+		
+		return resultado;
+	}
+	
+	public List<ItemAcervo> listarItensEmprestados() {
+		List<ItemAcervo> resultado = new ArrayList<ItemAcervo>();
+		
+		for (ItemAcervo item : this.itens) {
+			if (!item.getDisponivel()) resultado.add(item);
+		}
+		
+		return resultado;
+	}
 
 	public List<Emprestimo> listarEmprestimos() {
 		return List.copyOf(this.emprestimos);
 	}
 	
 	public List<Emprestimo> listarEmprestimosAtivosDoUsuario(int idUsuario) {
-		List<Emprestimo> resultado = new ArrayList<>();
+		List<Emprestimo> resultado = new ArrayList<Emprestimo>();
 		
 		for (Emprestimo emprestimo : this.emprestimos) {
 		    if (emprestimo.getUsuario().getId() == idUsuario && emprestimo.getAtivo()) {
