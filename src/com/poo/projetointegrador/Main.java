@@ -45,10 +45,28 @@ public class Main {
 					}
                     break;
                 case 5:
+					int listagem;
+					// repete o submenu até o usuário escolher "4 - Voltar"
+					do {
+						listagem = Menu.exibirMenuDeOpcoes();
+						switch (listagem) {
+							case 1:
+								Menu.exibirLista("Usuários", biblioteca.listarUsuarios(), "Nenhum usuário cadastrado.");
+								break;
+							case 2:
+								Menu.exibirLista("Acervo", biblioteca.listarItens(), "Nenhum item cadastrado.");
+								break;
+							case 3:
+								Menu.exibirLista("Itens emprestados", biblioteca.listarEmprestimosAtivos(), "Nenhum item emprestado.");
+								break;
+						}
+					} while (listagem != 4);
+                    break;
+                case 6:
                     System.out.println("Encerrando...");
                     break;
             }
 
-        } while (opcao != 5);
+        } while (opcao != 6);
 	}
 }
