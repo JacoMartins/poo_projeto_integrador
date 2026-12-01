@@ -51,9 +51,10 @@ public class Biblioteca {
 		int emprestimosAtivos = listarEmprestimosAtivosDoUsuario(usuario.getId()).size();
 		
 		if (emprestimosAtivos >= usuario.getPerfil().getLimite()) throw new LimiteDeEmprestimosException(usuario.getNome(), usuario.getPerfil().name());
-		item.emprestar();
 		
 		Emprestimo emprestimo = new Emprestimo(usuario, item);
+		item.emprestar();
+		
 		this.emprestimos.add(emprestimo);
 	}
 	
