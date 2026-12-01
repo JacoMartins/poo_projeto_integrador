@@ -52,15 +52,18 @@ public class Menu {
                     //CASO: Livro
                     String autor = Utilitarios.lerTexto("Autor: ");
                     String isbn = Utilitarios.lerTexto("ISBN: ");
-                    return new Livro(titulo, autor, isbn);
+                    int quantidade_livro = Utilitarios.lerInteiroPositivo("Quantidade: ");
+                    return new Livro(titulo, autor, isbn, quantidade_livro);
                 case 2:
                     //CASO: Revista
                     int edicao = Utilitarios.lerInteiroPositivo("Edição: ");
-                    return new Revista(titulo, edicao);
+                    int quantidade_revista = Utilitarios.lerInteiroPositivo("Quantidade: ");
+                    return new Revista(titulo, edicao, quantidade_revista);
                 case 3:
                     //CASO: DVD
                     int duracao = Utilitarios.lerInteiroPositivo("Duração (minutos): ");
-                    return new DVD(titulo, duracao);
+                    int quantidade_dvd = Utilitarios.lerInteiroPositivo("Quantidade: ");
+                    return new DVD(titulo, duracao, quantidade_dvd);
                 default:
                     return null;
             }

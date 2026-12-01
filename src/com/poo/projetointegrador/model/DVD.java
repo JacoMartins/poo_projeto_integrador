@@ -3,8 +3,8 @@ package com.poo.projetointegrador.model;
 public class DVD extends ItemAcervo {
 	private int duracaoMinutos;
 	
-	public DVD(String titulo, int duracaoMinutos) {
-		super(titulo);	
+	public DVD(String titulo, int duracaoMinutos, int quantidade) {
+		super(titulo, quantidade);	
 		setDuracaoMinutos(duracaoMinutos);
 	}
 	

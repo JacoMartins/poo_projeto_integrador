@@ -3,8 +3,8 @@ package com.poo.projetointegrador.model;
 public class Revista extends ItemAcervo {
 	private int edicao;
 	
-	public Revista(String titulo, int edicao) {
-		super(titulo);
+	public Revista(String titulo, int edicao, int quantidade) {
+		super(titulo, quantidade);
 		setEdicao(edicao);
 	}
 	
