@@ -13,8 +13,8 @@ public class Menu {
     public static int exibirMenuPrincipal(){
         System.out.println("------------------------------------");
         System.out.println("Sistema Biblioteca");
-        System.out.println("1 - Alugar um livro");
-        System.out.println("2 - Devolver um livro");
+        System.out.println("1 - Alugar um item");
+        System.out.println("2 - Devolver um item");
         System.out.println("3 - Cadastrar Item");
         System.out.println("4 - Cadastrar Usuário");
         System.out.println("5 - Opções");
