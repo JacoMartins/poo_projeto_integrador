@@ -2,8 +2,6 @@ package com.poo.projetointegrador.model;
 
 import java.time.LocalDate;
 
-import com.poo.projetointegrador.exception.ItemJaDisponivelException;
-
 public class Emprestimo {
 	// estrutura dos dado
 	private static int proximoId;
@@ -59,7 +57,7 @@ public class Emprestimo {
 	
 	// setters
 	
-	public void registrarDevolucao() throws ItemJaDisponivelException {
+	public void registrarDevolucao() {
 		if (!ativo) throw new IllegalStateException("Empréstimo já devolvido!");
 		
 		item.devolver();
