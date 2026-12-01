@@ -9,12 +9,14 @@ public abstract class ItemAcervo {
 	
 	private final int id;
 	private String titulo;
+	private int quantidade;
 	private boolean disponivel;
 	
-	public ItemAcervo(String titulo) {
+	public ItemAcervo(String titulo, int quantidade) {
 		this.id = ItemAcervo.proximoId++;
 		setTitulo(titulo);
-		this.disponivel = true;
+		setQuantidade(quantidade);
+		setDisponivel(quantidade);
 	}
 	
 	// getters
@@ -25,6 +27,10 @@ public abstract class ItemAcervo {
 	
 	public String getTitulo() {
 		return this.titulo;
+	}
+
+	public int quantidade() {
+		return this.quantidade;
 	}
 	
 	public boolean disponivel() {
@@ -38,6 +44,17 @@ public abstract class ItemAcervo {
 	        throw new IllegalArgumentException("Título não pode ser vazio");
 	    }
 	    this.titulo = titulo;
+	}
+
+	public void setQuantidade(int quantidade) {
+		if (this.quantidade < 0) throw new IllegalArgumentException();
+		this.quantidade = quantidade;
+	}
+
+	public void setDisponivel(int quantidade) {
+		if (this.quantidade < 0) throw new IllegalArgumentException();
+		if (this.quantidade == 0) this.disponivel = false;
+		else this.disponivel = true;
 	}
 	
 	// metodo abstrato

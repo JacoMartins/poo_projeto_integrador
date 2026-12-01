@@ -4,8 +4,8 @@ public class Livro extends ItemAcervo {
 	private String autor;
 	private String isbn;
 	
-	public Livro(String titulo, String autor, String isbn) {
-		super(titulo);
+	public Livro(String titulo, String autor, String isbn, int quantidade) {
+		super(titulo, quantidade);
 		setAutor(autor);
 		setIsbn(isbn);
 	}
