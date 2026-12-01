@@ -1,5 +1,7 @@
 package com.poo.projetointegrador.utils;
 
+import java.util.List;
+
 import com.poo.projetointegrador.model.DVD;
 import com.poo.projetointegrador.model.ItemAcervo;
 import com.poo.projetointegrador.model.Livro;
@@ -15,10 +17,39 @@ public class Menu {
         System.out.println("2 - Devolver um livro");
         System.out.println("3 - Cadastrar Item");
         System.out.println("4 - Cadastrar Usuário");
-        System.out.println("5 - Sair");
+        System.out.println("5 - Opções");
+        System.out.println("6 - Sair");
         System.out.println("------------------------------------");
 
-        return Utilitarios.lerInteiro("Escolha: ", 1, 5);
+        return Utilitarios.lerInteiro("Escolha: ", 1, 6);
+    }
+
+    public static int exibirMenuDeOpcoes(){
+        System.out.println("------------------------------------");
+        System.out.println("Opções");
+        System.out.println("1 - Listar todos os usuários");
+        System.out.println("2 - Listar todos os itens");
+        System.out.println("3 - Listar itens emprestados");
+        System.out.println("4 - Voltar ao menu anterior");
+        System.out.println("------------------------------------");
+
+        return Utilitarios.lerInteiro("Escolha: ", 1, 4);
+    }
+
+    // imprime qualquer lista usando o toString() de cada elemento
+    public static void exibirLista(String titulo, List<?> lista, String mensagemVazia) {
+        System.out.println("------------------------------------");
+        System.out.println(titulo);
+        System.out.println("------------------------------------");
+
+        if (lista.isEmpty()) {
+            System.out.println(mensagemVazia);
+            return;
+        }
+
+        for (Object elemento : lista) {
+            System.out.println(elemento);
+        }
     }
 
     public static int exibirMenuDeItens(String operacao){
