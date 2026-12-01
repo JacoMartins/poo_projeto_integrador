@@ -11,7 +11,7 @@ import com.poo.projetointegrador.exception.NaoEncontradoException;
 public class Biblioteca {
 	// estrutura dos dados
 	private static int proximoId;
-	
+
 	private final int id;
 	private String nome;
 	private List<ItemAcervo> itens = new ArrayList<ItemAcervo>();

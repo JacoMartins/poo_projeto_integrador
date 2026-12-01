@@ -10,10 +10,9 @@ public class Usuario {
 	private final String matricula;
 	private String nome;
 	private TipoUsuario perfil;
-	
 	// construtor
 	public Usuario(String nome, TipoUsuario perfil) {
-		this.id = proximoId++;
+		this.id = Usuario.proximoId++;
 		this.matricula = gerarMatricula();
 		setNome(nome);
 		setPerfil(perfil);

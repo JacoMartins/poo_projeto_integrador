@@ -12,7 +12,7 @@ public abstract class ItemAcervo {
 	private boolean disponivel;
 	
 	public ItemAcervo(String titulo) {
-		this.id = proximoId++;
+		this.id = ItemAcervo.proximoId++;
 		setTitulo(titulo);
 		this.disponivel = true;
 	}

@@ -3,6 +3,7 @@ package com.poo.projetointegrador;
 import java.util.Scanner;
 
 import com.poo.projetointegrador.model.Biblioteca;
+import com.poo.projetointegrador.model.ItemAcervo;
 import com.poo.projetointegrador.model.Usuario;
 import com.poo.projetointegrador.utils.Menu;
 
@@ -26,12 +27,22 @@ public class Main {
 					item = Menu.exibirMenuDeItens("devolver");
                     break;
                 case 3:
-                    System.out.println("Cadastrando Item");
-					item = Menu.exibirMenuDeItens("cadastrar");
+					ItemAcervo novoItem = Menu.lerNovoItem("cadastrar");
+					if (novoItem != null) {
+						biblioteca.criarItem(novoItem);
+						System.out.println("------------------------------------");
+						System.out.println("Item cadastrado com sucesso!");
+						System.out.println(novoItem);
+					}
                     break;
                 case 4:
-					user = Usuario.cadastrarUsuario();
-					biblioteca.criarUsuario(user);
+					user = Menu.lerNovoUsuario();
+					if (user != null) {
+						biblioteca.criarUsuario(user);
+						System.out.println("------------------------------------");
+						System.out.println("Usuário cadastrado com sucesso!");
+						System.out.println(user);
+					}
                     break;
                 case 5:
                     System.out.println("Encerrando...");
