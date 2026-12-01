@@ -1,0 +1,102 @@
+package com.poo.projetointegrador.utils;
+
+import com.poo.projetointegrador.model.DVD;
+import com.poo.projetointegrador.model.ItemAcervo;
+import com.poo.projetointegrador.model.Livro;
+import com.poo.projetointegrador.model.Revista;
+import com.poo.projetointegrador.model.TipoUsuario;
+import com.poo.projetointegrador.model.Usuario;
+
+public class Menu {
+    public static int exibirMenuPrincipal(){
+        System.out.println("------------------------------------");
+        System.out.println("Sistema Biblioteca");
+        System.out.println("1 - Alugar um livro");
+        System.out.println("2 - Devolver um livro");
+        System.out.println("3 - Cadastrar Item");
+        System.out.println("4 - Cadastrar Usuário");
+        System.out.println("5 - Sair");
+        System.out.println("------------------------------------");
+
+        return Utilitarios.lerInteiro("Escolha: ", 1, 5);
+    }
+
+    public static int exibirMenuDeItens(String operacao){
+        System.out.println("------------------------------------");
+        System.out.println("Sistema Biblioteca");
+        System.out.printf("Selecione o tipo de item que você deseja %s\n", operacao);
+        System.out.println("1 - Livro");
+        System.out.println("2 - Revista");
+        System.out.println("3 - DVD");
+        System.out.println("4 - Voltar ao menu anterior");
+        System.out.println("------------------------------------");
+
+        return Utilitarios.lerInteiro("Escolha: ", 1, 4);
+    }
+
+    // lê os dados do console e monta o item; quem chama decide o que fazer com ele
+    public static ItemAcervo lerNovoItem(String operacao) {
+        int tipo = exibirMenuDeItens(operacao);
+
+        if (tipo == 4) {
+            return null; // voltar ao menu anterior
+        }
+
+        System.out.println("------------------------------------");
+
+        try {
+            String titulo = Utilitarios.lerTexto("Título: ");
+
+            switch (tipo) {
+                case 1:
+                    //CASO: Livro
+                    String autor = Utilitarios.lerTexto("Autor: ");
+                    String isbn = Utilitarios.lerTexto("ISBN: ");
+                    return new Livro(titulo, autor, isbn);
+                case 2:
+                    //CASO: Revista
+                    int edicao = Utilitarios.lerInteiroPositivo("Edição: ");
+                    return new Revista(titulo, edicao);
+                case 3:
+                    //CASO: DVD
+                    int duracao = Utilitarios.lerInteiroPositivo("Duração (minutos): ");
+                    return new DVD(titulo, duracao);
+                default:
+                    return null;
+            }
+        } catch (IllegalArgumentException e) {
+            // validações dos setters das classes do modelo
+            System.out.println("Erro ao cadastrar item: " + e.getMessage());
+            return null;
+        }
+    }
+
+    // lê os dados do console e monta o usuário; quem chama decide o que fazer com ele
+    public static Usuario lerNovoUsuario() {
+        System.out.println("------------------------------------");
+        System.out.println("Tipo de Perfil");
+        System.out.println("1 - Professor");
+        System.out.println("2 - Aluno");
+        System.out.println("3 - Voltar ao menu anterior");
+        System.out.println("------------------------------------");
+
+        int opcao = Utilitarios.lerInteiro("Escolha: ", 1, 3);
+
+        if (opcao == 3) {
+            return null; // voltar ao menu anterior
+        }
+
+        TipoUsuario perfil = opcao == 1 ? TipoUsuario.PROFESSOR : TipoUsuario.ALUNO;
+
+        System.out.println("------------------------------------");
+
+        try {
+            String nome = Utilitarios.lerTexto("Escreva um nome de usuário: ");
+            return new Usuario(nome, perfil);
+        } catch (IllegalArgumentException e) {
+            // validações dos setters do modelo (ex.: nome curto demais)
+            System.out.println("Erro ao cadastrar usuário: " + e.getMessage());
+            return null;
+        }
+    }
+}
