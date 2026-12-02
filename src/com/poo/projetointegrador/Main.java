@@ -1,7 +1,6 @@
 package com.poo.projetointegrador;
 
-import java.util.Scanner;
-
+import com.poo.projetointegrador.exception.AppException;
 import com.poo.projetointegrador.model.Biblioteca;
 import com.poo.projetointegrador.model.ItemAcervo;
 import com.poo.projetointegrador.model.Usuario;
@@ -12,19 +11,43 @@ public class Main {
 		
 		Biblioteca biblioteca = new Biblioteca("Biblioteca");
 
-		int opcao,item;
+		int opcao;
 		Usuario user;
 
         do {
             opcao = Menu.exibirMenuPrincipal();
             switch (opcao) {
 				case 1:
-                    System.out.println("Alugando item");
-					item = Menu.exibirMenuDeItens("alugar");
+					try {
+						int idUsuario = Menu.escolherId("Usuários", biblioteca.listarUsuarios(), "Nenhum usuário cadastrado.", "ID do usuário");
+						if (idUsuario == -1) break;
+						Usuario usuario = biblioteca.buscarUsuario(idUsuario);
+
+						int idItem = Menu.escolherItem(biblioteca.listarItensDisponiveis(), "alugar");
+						if (idItem == -1) break;
+						ItemAcervo item = biblioteca.buscarItem(idItem);
+
+						biblioteca.criarEmprestimo(usuario, item);
+						System.out.println("------------------------------------");
+						System.out.println("Empréstimo registrado com sucesso!");
+						System.out.println(item);
+					} catch (AppException e) {
+						// regras de negócio: item indisponível, limite atingido, id inexistente
+						System.out.println("Erro ao alugar item: " + e.getMessage());
+					}
                     break;
                 case 2:
-                    System.out.println("Devolvendo Item");
-					item = Menu.exibirMenuDeItens("devolver");
+					try {
+						int idEmprestimo = Menu.escolherId("Itens emprestados", biblioteca.listarEmprestimosAtivos(), "Nenhum item emprestado.", "ID do empréstimo");
+						if (idEmprestimo == -1) break;
+
+						biblioteca.devolverEmprestimo(idEmprestimo);
+						System.out.println("------------------------------------");
+						System.out.println("Item devolvido com sucesso!");
+					} catch (AppException e) {
+						// empréstimo inexistente ou já devolvido
+						System.out.println("Erro ao devolver item: " + e.getMessage());
+					}
                     break;
                 case 3:
 					ItemAcervo novoItem = Menu.lerNovoItem("cadastrar");

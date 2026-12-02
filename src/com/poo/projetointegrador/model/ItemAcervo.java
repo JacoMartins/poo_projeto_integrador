@@ -1,7 +1,6 @@
 package com.poo.projetointegrador.model;
 
 import com.poo.projetointegrador.exception.ItemIndisponivelException;
-import com.poo.projetointegrador.exception.ItemJaDisponivelException;
 
 public abstract class ItemAcervo {
 	// estrutura dos dados
@@ -65,13 +64,14 @@ public abstract class ItemAcervo {
 		if (!this.disponivel) {
 			throw new ItemIndisponivelException(this.titulo);
 		}
-		this.disponivel = false;
+
+		this.quantidade--;
+		if (this.quantidade == 0) this.disponivel = false;
+		else this.disponivel = true;
 	}
 	
-	public void devolver() throws ItemJaDisponivelException {
-		if (this.disponivel) {
-			throw new ItemJaDisponivelException(this.titulo);
-		}
+	public void devolver() {
+		this.quantidade++;
 		this.disponivel = true;
 	}
 	
@@ -79,6 +79,6 @@ public abstract class ItemAcervo {
 	
 	@Override
 	public String toString() {
-	    return String.format("#%d %s (%s)", id, titulo, this.disponivel ? "disponível" : "emprestado");
+	    return String.format("#%d %s (%s, %d)", id, titulo, this.disponivel ? "disponível" : "indisponível", this.quantidade);
 	}
 }

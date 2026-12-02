@@ -1,5 +1,6 @@
 package com.poo.projetointegrador.utils;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import com.poo.projetointegrador.model.DVD;
@@ -13,8 +14,8 @@ public class Menu {
     public static int exibirMenuPrincipal(){
         System.out.println("------------------------------------");
         System.out.println("Sistema Biblioteca");
-        System.out.println("1 - Alugar um livro");
-        System.out.println("2 - Devolver um livro");
+        System.out.println("1 - Alugar um item");
+        System.out.println("2 - Devolver um item");
         System.out.println("3 - Cadastrar Item");
         System.out.println("4 - Cadastrar Usuário");
         System.out.println("5 - Opções");
@@ -63,6 +64,39 @@ public class Menu {
         System.out.println("------------------------------------");
 
         return Utilitarios.lerInteiro("Escolha: ", 1, 4);
+    }
+
+    // mostra a lista e lê o id escolhido; devolve -1 para voltar ou quando a lista está vazia
+    // (os ids começam em 0, por isso o "voltar" é -1)
+    public static int escolherId(String titulo, List<?> lista, String mensagemVazia, String rotulo) {
+        exibirLista(titulo, lista, mensagemVazia);
+
+        if (lista.isEmpty()) {
+            return -1;
+        }
+
+        return Utilitarios.lerInteiro(rotulo + " (-1 para voltar): ", -1, Integer.MAX_VALUE);
+    }
+
+    // pergunta o tipo, mostra só os itens daquele tipo e lê o id escolhido; devolve -1 para voltar
+    public static int escolherItem(List<ItemAcervo> itens, String operacao) {
+        int tipo = exibirMenuDeItens(operacao);
+
+        if (tipo == 4) {
+            return -1; // voltar ao menu anterior
+        }
+
+        List<ItemAcervo> filtrados = new ArrayList<ItemAcervo>();
+
+        for (ItemAcervo item : itens) {
+            if ((tipo == 1 && item instanceof Livro)
+                    || (tipo == 2 && item instanceof Revista)
+                    || (tipo == 3 && item instanceof DVD)) {
+                filtrados.add(item);
+            }
+        }
+
+        return escolherId("Itens disponíveis", filtrados, "Nenhum item desse tipo disponível.", "ID do item");
     }
 
     // lê os dados do console e monta o item; quem chama decide o que fazer com ele
