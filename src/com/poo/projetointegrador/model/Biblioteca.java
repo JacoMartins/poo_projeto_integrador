@@ -3,8 +3,9 @@ package com.poo.projetointegrador.model;
 import java.util.ArrayList;
 import java.util.List;
 
-import com.poo.projetointegrador.exception.AppException;
+import com.poo.projetointegrador.exception.EmprestimoJaDevolvidoException;
 import com.poo.projetointegrador.exception.ItemIndisponivelException;
+import com.poo.projetointegrador.exception.ItemJaDisponivelException;
 import com.poo.projetointegrador.exception.LimiteDeEmprestimosException;
 import com.poo.projetointegrador.exception.NaoEncontradoException;
 
@@ -47,16 +48,20 @@ public class Biblioteca {
 		this.itens.add(item);
 	}
 	
-	public void criarEmprestimo(Usuario usuario, ItemAcervo item) throws ItemIndisponivelException, LimiteDeEmprestimosException {
+	// registra um empréstimo e o devolve, para quem chamou poder mostrar o prazo
+	public Emprestimo criarEmprestimo(Usuario usuario, ItemAcervo item) throws ItemIndisponivelException, LimiteDeEmprestimosException {
 		int emprestimosAtivos = listarEmprestimosAtivosDoUsuario(usuario.getId()).size();
-		
-		if (emprestimosAtivos >= usuario.getPerfil().getLimite()) throw new LimiteDeEmprestimosException(usuario.getNome(), usuario.getPerfil().name());
-		if (!item.disponivel()) throw new ItemIndisponivelException(item.getTitulo());
 
-		Emprestimo emprestimo = new Emprestimo(usuario, item);
+		// regra do perfil: o limite vem do enum TipoUsuario (ALUNO 3, PROFESSOR 10)
+		if (emprestimosAtivos >= usuario.getPerfil().getLimite()) throw new LimiteDeEmprestimosException(usuario.getNome(), usuario.getPerfil().name());
+
+		// emprestar() verifica a disponibilidade e só então tira uma cópia da estante;
+		// se lançar a exceção, nada abaixo é executado e nenhum empréstimo é criado
 		item.emprestar();
 
+		Emprestimo emprestimo = new Emprestimo(usuario, item);
 		this.emprestimos.add(emprestimo);
+		return emprestimo;
 	}
 	
 	public void criarUsuario(Usuario usuario) {
@@ -65,9 +70,11 @@ public class Biblioteca {
 	
 	// operaçoes
 	
-	public void devolverEmprestimo(int idEmprestimo) throws AppException {
+	// encerra um empréstimo ativo e o devolve, para quem chamou poder mostrar o que foi devolvido
+	public Emprestimo devolverEmprestimo(int idEmprestimo) throws NaoEncontradoException, EmprestimoJaDevolvidoException, ItemJaDisponivelException {
 		Emprestimo emprestimo = buscarEmprestimoAtivo(idEmprestimo);
 		emprestimo.registrarDevolucao();
+		return emprestimo;
 	}
 	
 	// buscas
