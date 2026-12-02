@@ -36,7 +36,10 @@ java -cp bin com.poo.projetointegrador.Main
 
 ```
 src/com/poo/projetointegrador/
-├── Main.java                  interface de console (menu)
+├── Main.java                  laço do menu principal: chama a Biblioteca e trata os erros
+├── utils/
+│   ├── Menu.java              telas do console: mostra menus e listas e lê as escolhas
+│   └── Utilitarios.java       leitura do teclado com validação (um único Scanner)
 ├── model/
 │   ├── Biblioteca.java        classe central: listas e operações
 │   ├── ItemAcervo.java        classe abstrata dos itens
@@ -48,21 +51,21 @@ src/com/poo/projetointegrador/
 │   └── Emprestimo.java        liga um usuário a um item, com as datas
 └── exception/
     ├── AppException.java                 base abstrata das exceções do sistema
-    ├── ItemIndisponivelException.java    item já emprestado
-    ├── ItemJaDisponivelException.java    devolução de item que não está emprestado
+    ├── ItemIndisponivelException.java    item sem exemplares disponíveis
     ├── LimiteDeEmprestimosException.java usuário no limite do seu perfil
     └── NaoEncontradoException.java       item, usuário ou empréstimo inexistente
 ```
 
 ## Funcionalidades
 
-- Cadastro de itens de três tipos (Livro, Revista e DVD) e de usuários (aluno ou professor), com validação dos dados.
+- Cadastro de itens de três tipos (Livro, Revista e DVD), com a quantidade de exemplares, e de usuários (aluno ou professor), com validação dos dados.
 - Matrícula gerada automaticamente no formato ano + semestre + número sequencial.
-- Empréstimo, permitido apenas se o item estiver disponível e o usuário não tiver atingido seu limite.
-- Devolução, que encerra o empréstimo e torna o item disponível de novo.
+- Empréstimo, permitido apenas se o item tiver exemplares disponíveis e o usuário não tiver atingido seu limite. Cada empréstimo tira um exemplar da quantidade.
+- Devolução, que encerra o empréstimo e devolve o exemplar à quantidade. Um empréstimo já devolvido não pode ser devolvido de novo.
 - Data prevista de devolução calculada pelo prazo de cada tipo de item.
 - Listagens: acervo completo, itens disponíveis, itens emprestados, empréstimos ativos (geral e por usuário) e usuários.
 - Buscas por id que lançam `NaoEncontradoException` quando o registro não existe.
+- Menu de console: para alugar, escolha o usuário, o tipo e o item pelo id. Para devolver, escolha o empréstimo pelo id. Os ids começam em 0, então digite `-1` para voltar.
 
 ### Regras de negócio
 
@@ -80,8 +83,9 @@ src/com/poo/projetointegrador/
 ## Decisões de modelagem
 
 - **`ItemAcervo` é abstrata**, com o método abstrato `prazoDias()`. Cada subtipo define o próprio prazo, e o `Emprestimo` calcula a data de devolução com `item.prazoDias()`, sem saber qual é o tipo do item.
-- **Cada item é um exemplar.** Duas cópias do mesmo livro são dois objetos `Livro` com ids diferentes.
+- **Cada item guarda a quantidade de exemplares.** Duas cópias do mesmo livro são um único `Livro` com quantidade 2. A disponibilidade é derivada da quantidade: o item fica indisponível quando ela chega a 0.
 - **O empréstimo guarda a associação**, como uma tabela de um banco relacional: o `Emprestimo` aponta para o `Usuario` e para o `ItemAcervo`, e a `Biblioteca` consulta a lista de empréstimos para saber quantos estão ativos. Assim existe uma única fonte de verdade.
-- **Cada classe cuida do próprio estado.** O item controla a própria disponibilidade (`emprestar()`/`devolver()`), o empréstimo controla as próprias datas, e a `Biblioteca` coordena as regras que envolvem mais de um objeto, como o limite do usuário.
+- **Cada classe cuida do próprio estado.** O item controla a própria quantidade e disponibilidade (`emprestar()`/`devolver()`), o empréstimo controla as próprias datas e se ainda está ativo, e a `Biblioteca` coordena as regras que envolvem mais de um objeto, como o limite do usuário.
 - **Sem setters onde o valor não deve mudar.** Ids, matrícula e datas do empréstimo são definidos na criação. Dados descritivos (título, autor, ISBN, edição, nome) podem ser corrigidos por setters que validam o valor.
 - **Exceções checked para regras de negócio.** Todas herdam de `AppException`, então o menu captura todas com um único `catch`. Erros de dados inválidos usam `IllegalArgumentException`.
+- **Console separado do modelo.** As classes de `model` não leem nem escrevem no console. O `Menu` mostra as telas e lê as escolhas, e o `Main` chama a `Biblioteca` com o que foi lido. Assim as regras ficam no modelo e podem ser reaproveitadas por outra interface.
