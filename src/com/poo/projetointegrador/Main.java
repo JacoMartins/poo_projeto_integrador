@@ -2,6 +2,7 @@ package com.poo.projetointegrador;
 
 import com.poo.projetointegrador.exception.AppException;
 import com.poo.projetointegrador.model.Biblioteca;
+import com.poo.projetointegrador.model.Emprestimo;
 import com.poo.projetointegrador.model.ItemAcervo;
 import com.poo.projetointegrador.model.Usuario;
 import com.poo.projetointegrador.utils.Menu;
@@ -27,10 +28,10 @@ public class Main {
 						if (idItem == -1) break;
 						ItemAcervo item = biblioteca.buscarItem(idItem);
 
-						biblioteca.criarEmprestimo(usuario, item);
+						Emprestimo emprestimo = biblioteca.criarEmprestimo(usuario, item);
 						System.out.println("------------------------------------");
 						System.out.println("Empréstimo registrado com sucesso!");
-						System.out.println(item);
+						System.out.println(emprestimo); // mostra a data prevista de devolução
 					} catch (AppException e) {
 						// regras de negócio: item indisponível, limite atingido, id inexistente
 						System.out.println("Erro ao alugar item: " + e.getMessage());
@@ -41,11 +42,12 @@ public class Main {
 						int idEmprestimo = Menu.escolherId("Itens emprestados", biblioteca.listarEmprestimosAtivos(), "Nenhum item emprestado.", "ID do empréstimo");
 						if (idEmprestimo == -1) break;
 
-						biblioteca.devolverEmprestimo(idEmprestimo);
+						Emprestimo devolvido = biblioteca.devolverEmprestimo(idEmprestimo);
 						System.out.println("------------------------------------");
 						System.out.println("Item devolvido com sucesso!");
+						System.out.println(devolvido.getItem()); // mostra as cópias atualizadas
 					} catch (AppException e) {
-						// empréstimo inexistente ou já devolvido
+						// empréstimo inexistente, já devolvido ou todas as cópias já na estante
 						System.out.println("Erro ao devolver item: " + e.getMessage());
 					}
                     break;
