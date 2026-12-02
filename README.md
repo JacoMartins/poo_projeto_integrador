@@ -13,7 +13,7 @@ Requer **Java 17 ou superior**.
 ### Pelo Eclipse
 
 1. `File > Import > Existing Projects into Workspace` e selecione a pasta do repositório.
-2. Abra `src/com/poo/projetointegrador/Main.java`.
+2. Abra `src/com/poo/projetointegrador/ui/MainSwing.java` (interface gráfica) ou `src/com/poo/projetointegrador/Main.java` (menu de console).
 3. `Run As > Java Application`.
 
 ### Pelo terminal
@@ -22,14 +22,16 @@ Na raiz do repositório:
 
 **Linux / macOS**
 ```bash
-javac -d bin $(find src -name "*.java")
-java -cp bin com.poo.projetointegrador.Main
+javac -encoding UTF-8 -d bin $(find src -name "*.java")
+java -cp bin com.poo.projetointegrador.ui.MainSwing   # interface gráfica
+java -cp bin com.poo.projetointegrador.Main           # menu de console
 ```
 
 **Windows (PowerShell)**
 ```powershell
-javac -d bin (Get-ChildItem -Recurse src -Filter *.java).FullName
-java -cp bin com.poo.projetointegrador.Main
+javac -encoding UTF-8 -d bin (Get-ChildItem -Recurse src -Filter *.java).FullName
+java -cp bin com.poo.projetointegrador.ui.MainSwing   # interface gráfica
+java -cp bin com.poo.projetointegrador.Main           # menu de console
 ```
 
 ## Estrutura
@@ -37,6 +39,19 @@ java -cp bin com.poo.projetointegrador.Main
 ```
 src/com/poo/projetointegrador/
 ├── Main.java                  laço do menu principal: chama a Biblioteca e trata os erros
+├── ui/                        interface gráfica em Swing
+│   ├── MainSwing.java         ponto de entrada da interface gráfica
+│   ├── JanelaPrincipal.java   janela com o resumo e as abas; recarrega as abas após cada mudança
+│   ├── PainelEmprestimos.java aba de empréstimos: novo empréstimo, devolução e histórico
+│   ├── PainelAcervo.java      aba do acervo: lista com filtros e cadastro de itens
+│   ├── PainelUsuarios.java    aba de usuários: cadastro e empréstimos ativos do selecionado
+│   ├── DialogoBase.java       base dos formulários modais (confirmar/cancelar)
+│   ├── DialogoItem.java       cadastro de Livro, Revista ou DVD
+│   ├── DialogoUsuario.java    cadastro de usuário
+│   ├── DialogoEmprestimo.java escolha do usuário e do item, com prévia do prazo
+│   ├── Tabela.java            JTable que devolve o objeto selecionado
+│   ├── ModeloTabela.java      modelo de tabela genérico, coluna a coluna
+│   └── UiUtils.java           formatação de textos e datas e caixas de mensagem
 ├── utils/
 │   ├── Menu.java              telas do console: mostra menus e listas e lê as escolhas
 │   └── Utilitarios.java       leitura do teclado com validação (um único Scanner)
