@@ -96,7 +96,25 @@ public class Menu {
             }
         }
 
-        return escolherId("Itens disponíveis", filtrados, "Nenhum item desse tipo disponível.", "ID do item");
+        exibirLista("Itens disponíveis", filtrados, "Nenhum item desse tipo disponível.");
+
+        if (filtrados.isEmpty()) {
+            return -1;
+        }
+
+        // só aceita ids que aparecem na lista mostrada (ou -1 para voltar)
+        while (true) {
+            int id = Utilitarios.lerInteiro("ID do item (-1 para voltar): ", -1, Integer.MAX_VALUE);
+            if (id == -1) {
+                return -1;
+            }
+            for (ItemAcervo item : filtrados) {
+                if (item.getId() == id) {
+                    return id;
+                }
+            }
+            System.out.println("Escolha um item da lista!");
+        }
     }
 
     // lê os dados do console e monta o item; quem chama decide o que fazer com ele
